@@ -86,7 +86,12 @@ MAX_CONSULTAS = 5
 def buscar_registro(entrada):
     """Busca un registro por direccion o nombre."""
 
-    clave = entrada.strip().upper()
+    clave = entrada.strip()
+
+    if clave.lower().startswith("0x"):
+        clave = "0x" + clave[2:].upper()
+    else:
+        clave = clave.upper()
 
     if clave in mapa_bme680:
         return clave, mapa_bme680.get(clave)
